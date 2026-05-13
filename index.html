@@ -1,0 +1,794 @@
+HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title> NEXORA STUDIO Ultra</title>
+
+<style>
+
+/* =====================================================
+   RESET
+===================================================== */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:very smooth;
+}
+
+:root{
+--bg1:#050505;
+--bg2:#121212;
+--glass:rgba(255,255,255,.07);
+--line:rgba(255,255,255,.12);
+--white:#fff;
+--text:#d6d6d6;
+--muted:#8d8d8d;
+--shadow:0 10px 30px rgba(0,0,0,.45);
+--radius:22px;
+--grad:linear-gradient(135deg,#ffffff,#6d6d6d);
+}
+
+body{
+font-family:Segoe UI,Arial,sans-serif;
+background:
+radial-gradient(circle at top right,rgba(255,255,255,.08),transparent 100%),
+radial-gradient(circle at bottom left,rgba(255,255,255,.05),transparent 100%),
+linear-gradient(135deg,var(--bg1),var(--bg2));
+color:var(--white);
+overflow-x:hidden;
+}
+
+/* =====================================================
+   LOADER
+===================================================== */
+#loader{
+position:fixed;
+inset:0;
+background:#000;
+z-index:9999;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+transition:1s;
+}
+
+.loader-logo{
+font-size:42px;
+font-weight:900;
+letter-spacing:8px;
+background:var(--grad);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:pulse 1.4s infinite;
+}
+
+.loader-sub{
+margin-top:10px;
+color:#999;
+letter-spacing:2px;
+font-size:13px;
+}
+
+@keyframes pulse{
+0%,100%{transform:scale(1);opacity:1}
+50%{transform:scale(1.05);opacity:.7}
+}
+
+/* =====================================================
+   FLOATING BG
+===================================================== */
+.bubble{
+position:fixed;
+border-radius:50%;
+background:rgba(255,255,255,.04);
+backdrop-filter:blur(6px);
+animation:float linear infinite;
+z-index:-1;
+}
+
+@keyframes bubble{
+0%{transform:translateY(110vh) rotate(0deg)}
+100%{transform:translateY(-20vh) rotate(360deg)}
+}
+
+/* =====================================================
+   NAVBAR
+===================================================== */
+nav{
+position:sticky;
+top:0;
+z-index:200;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 24px;
+background:rgba(0,0,0,.55);
+backdrop-filter:blur(14px);
+border-bottom:1px solid var(--line);
+}
+
+.logo{
+font-size:22px;
+font-weight:900;
+letter-spacing:3px;
+}
+
+.logo span{
+background:var(--grad);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.nav-links{
+display:flex;
+gap:14px;
+list-style:none;
+}
+
+.nav-links li{
+padding:10px 14px;
+border-radius:12px;
+cursor:pointer;
+transition:.25s;
+font-size:14px;
+}
+
+.nav-links li:hover{
+background:rgba(255,255,255,.08);
+}
+
+/* =====================================================
+   HERO
+===================================================== */
+.hero{
+min-height:95vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:40px 20px;
+text-align:center;
+flex-direction:column;
+}
+
+.badge{
+padding:10px 18px;
+border:1px solid var(--line);
+background:var(--glass);
+border-radius:50px;
+font-size:13px;
+color:#cfcfcf;
+backdrop-filter:blur(10px);
+}
+
+.hero h1{
+font-size:68px;
+max-width:900px;
+margin-top:20px;
+line-height:1.05;
+font-weight:900;
+background:linear-gradient(90deg,#fff,#9d9d9d,#fff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero p{
+margin-top:18px;
+color:#a9a9a9;
+font-size:18px;
+max-width:650px;
+line-height:1.7;
+}
+
+.hero-btns{
+display:flex;
+gap:14px;
+margin-top:28px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.btn{
+padding:14px 28px;
+border:none;
+border-radius:50px;
+cursor:pointer;
+font-weight:700;
+transition:.25s;
+}
+
+.btn-primary{
+background:#fff;
+color:#000;
+}
+
+.btn-primary:hover{
+transform:translateY(-3px);
+}
+
+.btn-glass{
+background:var(--glass);
+color:#fff;
+border:1px solid var(--line);
+}
+
+.btn-glass:hover{
+background:rgba(255,255,255,.11);
+}
+
+/* =====================================================
+   STATS
+===================================================== */
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+padding:0 20px 60px;
+max-width:1200px;
+margin:auto;
+}
+
+.stat{
+background:var(--glass);
+border:1px solid var(--line);
+padding:26px;
+border-radius:var(--radius);
+text-align:center;
+backdrop-filter:blur(12px);
+box-shadow:var(--shadow);
+}
+
+.stat h2{
+font-size:34px;
+}
+
+.stat p{
+margin-top:8px;
+color:#aaa;
+}
+
+/* =====================================================
+   SECTION
+===================================================== */
+section{
+padding:80px 20px;
+}
+
+.section-title{
+text-align:center;
+font-size:42px;
+font-weight:900;
+margin-bottom:10px;
+}
+
+.section-sub{
+text-align:center;
+color:#999;
+max-width:700px;
+margin:0 auto 40px;
+line-height:1.7;
+}
+
+/* =====================================================
+   SERVICES
+===================================================== */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:24px;
+max-width:1200px;
+margin:auto;
+}
+
+.card{
+background:var(--glass);
+border:1px solid var(--line);
+border-radius:var(--radius);
+padding:26px;
+box-shadow:var(--shadow);
+backdrop-filter:blur(14px);
+transition:.35s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.icon{
+width:54px;
+height:54px;
+border-radius:16px;
+background:rgba(255,255,255,.08);
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:24px;
+margin-bottom:16px;
+}
+
+.card h3{
+font-size:22px;
+margin-bottom:10px;
+}
+
+.card p{
+color:#b7b7b7;
+line-height:1.7;
+}
+
+/* =====================================================
+   PORTFOLIO
+===================================================== */
+.port-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:20px;
+max-width:1200px;
+margin:auto;
+}
+
+.port{
+height:260px;
+border-radius:24px;
+background:linear-gradient(145deg,#1d1d1d,#0a0a0a);
+border:1px solid var(--line);
+position:relative;
+overflow:hidden;
+}
+
+.port::before{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(transparent,rgba(0,0,0,.75));
+}
+
+.port span{
+position:absolute;
+bottom:20px;
+left:20px;
+font-weight:700;
+}
+
+/* =====================================================
+   BOOKING
+===================================================== */
+.form-wrap{
+max-width:760px;
+margin:auto;
+background:var(--glass);
+border:1px solid var(--line);
+padding:30px;
+border-radius:28px;
+backdrop-filter:blur(16px);
+box-shadow:var(--shadow);
+}
+
+.row{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:14px;
+margin-top:14px;
+}
+
+input,select,textarea{
+width:100%;
+padding:15px;
+border:none;
+outline:none;
+background:rgba(255,255,255,.06);
+color:#fff;
+border-radius:14px;
+margin-top:14px;
+}
+
+textarea{
+min-height:130px;
+resize:none;
+}
+
+.submit{
+width:100%;
+padding:16px;
+margin-top:18px;
+border:none;
+border-radius:16px;
+background:#fff;
+color:#000;
+font-weight:800;
+cursor:pointer;
+}
+
+/* =====================================================
+   APPOINTMENTS
+===================================================== */
+.list{
+margin-top:25px;
+display:grid;
+gap:14px;
+}
+
+.item{
+padding:18px;
+border-radius:18px;
+background:rgba(255,255,255,.05);
+border:1px solid var(--line);
+}
+
+.small-btn{
+margin-top:10px;
+padding:8px 14px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-size:13px;
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+footer{
+padding:40px 20px 110px;
+text-align:center;
+color:#8f8f8f;
+}
+
+/* =====================================================
+   BOTTOM NAV
+===================================================== */
+.bottom-nav{
+position:fixed;
+left:50%;
+transform:translateX(-50%);
+bottom:18px;
+width:min(94%,560px);
+background:rgba(0,0,0,.62);
+border:1px solid var(--line);
+backdrop-filter:blur(16px);
+display:flex;
+justify-content:space-around;
+padding:12px;
+border-radius:26px;
+z-index:300;
+}
+
+.bottom-nav div{
+cursor:pointer;
+padding:10px 14px;
+border-radius:14px;
+font-size:13px;
+}
+
+.bottom-nav div:hover{
+background:rgba(255,255,255,.08);
+}
+
+/* =====================================================
+   REVEAL
+===================================================== */
+.reveal{
+opacity:0;
+transform:translateY(40px);
+transition:1s;
+}
+
+.reveal.show{
+opacity:1;
+transform:translateY(0);
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+@media(max-width:760px){
+
+.hero h1{
+font-size:44px;
+}
+
+.section-title{
+font-size:34px;
+}
+
+.row{
+grid-template-columns:1fr;
+}
+
+nav{
+padding:16px;
+}
+
+.nav-links{
+display:none;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+<div class="loader-logo">AURA</div>
+<div class="loader-sub">TRUST OUR COMPANY</div>
+</div>
+
+<!-- BUBBLES -->
+<script>
+for(let i=0;i<18;i++){
+let b=document.createElement("div");
+b.className="bubble";
+b.style.width=(30+Math.random()*80)+"px";
+b.style.height=b.style.width;
+b.style.left=Math.random()*100+"%";
+b.style.animationDuration=(8+Math.random()*12)+"s";
+b.style.animationDelay=Math.random()*5+"s";
+document.body.appendChild(b);
+}
+</script>
+
+<!-- NAV -->
+<nav>
+<div class="logo"><span>AURA</span> STUDIO</div>
+<ul class="nav-links">
+<li onclick="go('home')">Home</li>
+<li onclick="go('services')">Services</li>
+<li onclick="go('portfolio')">Portfolio</li>
+<li onclick="go('booking')">Book</li>
+</ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero reveal" id="home">
+<div class="badge">PREMIUM CREATIVE AGENCY</div>
+<h1>Design. Edit. Deliver. Dominate.</h1>
+<p>Luxury level photo editing, video production, graphics, reels, branding and premium client delivery experience.</p>
+
+<div class="hero-btns">
+<button class="btn btn-primary" onclick="go('booking')">Book Now</button>
+<button class="btn btn-glass" onclick="go('services')">Explore</button>
+</div>
+</section>
+
+<!-- STATS -->
+<div class="stats reveal">
+<div class="stat">
+<h2>500+</h2>
+<p>Projects</p>
+</div>
+<div class="stat">
+<h2>4K</h2>
+<p>Ultra Quality</p>
+</div>
+<div class="stat">
+<h2>24/7</h2>
+<p>Support</p>
+</div>
+<div class="stat">
+<h2>99%</h2>
+<p>Happy Clients</p>
+</div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+<h2 class="section-title reveal">Our Services</h2>
+<p class="section-sub reveal">We create premium digital visuals for brands, creators and businesses.</p>
+
+<div class="grid">
+<div class="card reveal">
+<div class="icon">🎬</div>
+<h3>Video Editing</h3>
+<p>Reels, cinematic edits, transitions, motion graphics and premium exports.</p>
+</div>
+
+<div class="card reveal">
+<div class="icon">📸</div>
+<h3>Photography</h3>
+<p>Creative shoots, product images and professional enhancement workflows.</p>
+</div>
+<h3>Photo Edit - ₹79<h3>
+<h3>Video Edit - ₹79<h3>
+<h3>Logo Designing - ₹99<h3>
+<h3>Poster  - ₹79<h3>
+<h3>Thumbnail - ₹99<h3>
+
+<h3>Premium Photo Edit - ₹99<h3>
+<h3>Premium Video Edit - ₹179<h3>
+<h3>Premium Logo Designing - ₹129<h3>
+<h3>Premium Poster - ₹99<h3>
+<h3>Premium thumbnail - ₹159<h3>
+ 
+<h3>5 mins edit - ₹300<h3>
+<h3>10 mins edit - ₹600<h3>
+<h3>15 mins edit - ₹900<h3>
+<h3>20 mins edit - ₹1200<h3>
+<h3>30 mins edit - ₹1500 <h3
+clasl ₹3000</h3><
+
+<div class="card reveal">
+<div class="icon">🎨</div>
+<h3>Graphic Design</h3>
+<p>Logos, posters, social media creatives and brand identity systems.</p>
+</div>
+
+<div class="card reveal">
+<div class="icon">🚀</div>
+<h3>Growth Packs</h3>
+<p>Monthly content plans, posting strategy and engagement creatives.</p>
+</div>
+</div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+<h2 class="section-title reveal">Portfolio</h2>
+<p class="section-sub reveal">Selected visual experiences crafted by Aura Studio.</p>
+
+<div class="port-grid">
+<div class="port reveal"><span>More effects Reels Edit</span></div>
+<div class="port reveal"><span>Proffesional tools</span></div>
+<div class="port reveal"><span>cinematic shoots</span></div>
+<div class="port reveal"><span>Brand developing</span></div>
+</div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+<h2 class="section-title reveal">Book Appointment</h2>
+<p class="section-sub reveal">Reserve your project deadline instantly.</p>
+
+<div class="form-wrap reveal">
+
+<input id="name" placeholder="Your Name">
+<div class="row">
+<input id="email" placeholder="Email">
+<input id="phone" placeholder="Phone">
+</div>
+
+<div class="row">
+<select id="service">
+<option>Select Service</option>
+<option>Video Editing</option>
+<option>Photography</option>
+<option>Graphic Design</option>
+<option>Brand Package</option>
+</select>
+
+<input type="date" id="date">
+</div>
+
+<div class="row">
+<input type="time" id="time">
+<select id="priority">
+<option>Normal Delivery</option>
+<option>Fast Delivery</option>
+<option>Urgent Delivery (extra 
+charge)</option>
+</select>
+</div>
+
+<textarea id="note" placeholder="Project Details"></textarea>
+
+<button class="submit" onclick="book()">Confirm Booking</button>
+
+<div class="list" id="list"></div>
+
+</div>
+</section>
+
+<footer>
+© 2026 Aura Studio — Premium Experience
+</footer>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+<div onclick="go('home')">Home</div>
+<div onclick="go('services')">Services</div>
+<div onclick="go('portfolio')">Work</div>
+<div onclick="go('booking')">Book</div>
+</div>
+
+<script>
+
+/* LOADER */
+setTimeout(()=>{
+document.getElementById("loader").style.opacity="0";
+document.getElementById("loader").style.pointerEvents="none";
+setTimeout(()=>{
+document.getElementById("loader").remove();
+},1000);
+},3000);
+
+/* SCROLL */
+function go(id){
+document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+/* STORAGE */
+let data=JSON.parse(localStorage.getItem("auraBookings"))||[];
+
+/* BOOK */
+function book(){
+
+let name=id("name").value.trim();
+let email=id("email").value.trim();
+let phone=id("phone").value.trim();
+let service=id("service").value;
+let date=id("date").value;
+let time=id("time").value;
+let priority=id("priority").value;
+let note=id("note").value.trim();
+
+if(!name || !email || !phone || service==="Select Service" || !date || !time){
+alert("Please fill all fields");
+return;
+}
+
+data.push({name,email,phone,service,date,time,priority,note});
+localStorage.setItem("auraBookings",JSON.stringify(data));
+render();
+clearForm();
+alert("Booking Confirmed!");
+}
+
+/* RENDER */
+function render(){
+let list=id("list");
+list.innerHTML="";
+
+data.forEach((x,i)=>{
+list.innerHTML+=`
+<div class="item">
+<b>${x.name}</b><br><br>
+${x.service}<br>
+${x.date} | ${x.time}<br>
+${x.priority}<br>
+<button class="small-btn" onclick="del(${i})">Delete</button>
+</div>
+
+`;
+});
+}
+
+/* DELETE */
+function del(i){
+data.splice(i,1);
+localStorage.setItem("auraBookings",JSON.stringify(data));
+render();
+}
+
+/* CLEAR */
+function clearForm(){
+["name","email","phone","date","time","note"].forEach(v=>id(v).value="");
+id("service").value="Select Service";
+id("priority").value="Normal Delivery";
+}
+
+/* HELPER */
+function id(x){
+return document.getElementById(x);
+}
+
+/* REVEAL */
+const obs=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+}
+});
+},{threshold:.15});
+
+document.querySelectorAll(".reveal").forEach(el=>obs.observe(el));
+
+render();
+
+</script>
+
+</body>
+</html>
